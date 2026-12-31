@@ -124,6 +124,10 @@ void main() {
   if (env.nether) {
     // blend fog with void color
     fogColor.rgb = colorCorrectionInv(FogColor.rgb);
+    // efek nether: kabut kemerahan berdenyut dan sedikit lebih tebal
+    float pulse = 0.85 + 0.15*sin(1.2*t + 3.0*viewDir.x + 2.0*viewDir.z);
+    fogColor.rgb *= vec3(1.35, 0.95, 0.85)*pulse;
+    fogColor.a = mix(fogColor.a, 1.0, 0.35*smoothstep(0.05, 0.7, relativeDist));
   }
 
   #if defined(NL_CLOUDY_FOG) && defined(NL_FOG)
@@ -157,6 +161,11 @@ void main() {
 
   if (env.underwater) {
     nlUnderwaterLighting(light, pos.xyz, lit, uv1, tiledCpos, cPos, t, skycol.horizon);
+  }
+
+  // efek nether: udara panas bergetar halus
+  if (env.nether) {
+    pos.x += 0.004*pos.w*sin(3.0*t + 0.3927*(cPos.x + cPos.y + cPos.z));
   }
 
   color.rgb *= light;
