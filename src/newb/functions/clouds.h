@@ -109,8 +109,40 @@ float cloudsNoiseVr(vec2 p, float t) {
   return n*n;
 }
 
+// awan murah: noise 2D + satu sampel bayangan agar berkesan tebal
+float cheapNoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = p - i;
+  f *= f*(3.0 - 2.0*f);
+  return mix(
+    mix(rand(i), rand(i + vec2(1.0,0.0)), f.x),
+    mix(rand(i + vec2(0.0,1.0)), rand(i + vec2(1.0,1.0)), f.x),
+    f.y
+  );
+}
+
+vec4 renderCheapClouds(vec2 p, float t, float rain, vec3 horizonCol, vec3 zenithCol) {
+  p.x += 0.06*t;
+  float detail = 0.25*cheapNoise(2.9*p + vec2(0.02*t, 0.0)) + 0.1*cheapNoise(6.7*p);
+  float d = 0.65*cheapNoise(p) + detail;
+  float d2 = 0.65*cheapNoise(p + vec2(0.22, 0.16)) + detail;
+
+  vec4 col;
+  col.a = smoothstep(0.54 - 0.14*rain, 0.66 - 0.1*rain, d);
+  float lit = clamp(0.55 + 4.0*(d - d2), 0.0, 1.0);
+  float core = smoothstep(0.62, 0.85, d);
+  vec3 litCol = horizonCol + horizonCol.ggg;
+  vec3 darkCol = 0.5*(zenithCol + zenithCol.ggg);
+  col.rgb = mix(darkCol, litCol, lit*(1.0 - 0.35*core));
+  col.rgb *= 1.0 - 0.7*rain;
+  return col;
+}
+
 vec4 renderClouds(vec2 p, float t, float rain, vec3 horizonCol, vec3 zenithCol, const vec2 scale, const float velocity, const float shadow) {
   p *= scale;
+  #ifdef NL_CLOUD_FAKE3D
+    return renderCheapClouds(p, t, rain, horizonCol, zenithCol);
+  #else
   t *= velocity;
 
   // layer 1
@@ -140,6 +172,7 @@ vec4 renderClouds(vec2 p, float t, float rain, vec3 horizonCol, vec3 zenithCol, 
   col.rgb *= 1.0-0.7*rain;
 
   return col;
+  #endif
 }
 
 // aurora is rendered on clouds layer
