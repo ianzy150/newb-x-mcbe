@@ -142,6 +142,12 @@ void main() {
     fogColor.a *= 0.45;
   }
 
+  #ifdef HORROR
+    if (!env.underwater) {
+      fogColor.a = mix(fogColor.a, 1.0, 0.85*smoothstep(0.03, 0.55, relativeDist));
+    }
+  #endif
+
   float water = 0.0;
   vec4 refl = vec4(0.0,0.0,0.0,0.0);
   #if defined(TRANSPARENT) && !(defined(RENDER_AS_BILLBOARDS) || defined(SEASONS))
