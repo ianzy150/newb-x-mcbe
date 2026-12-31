@@ -32,10 +32,10 @@ void main() {
     float ring = 1.0 - min(abs(r - 0.135)*45.0, 1.0);
     float hole = 1.0 - smoothstep(0.12, 0.13, r);
     color *= 1.0 - front*hole;
-    color += front*ring*vec3(1.8, 1.0, 0.45);
+    color += front*ring*vec3(1.3, 0.6, 1.9);
     // piringan: bagian bawah lewat di depan lubang
     float diskVis = front*max(1.0 - hole, step(p.y, 0.0));
-    color += diskVis*disk*vec3(2.2, 0.95, 0.35);
+    color += diskVis*disk*vec3(1.3, 0.35, 2.2);
 
     color = colorCorrection(color);
 
