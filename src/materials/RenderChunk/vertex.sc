@@ -137,6 +137,11 @@ void main() {
     fogColor.a += (1.0-fogColor.a)*fg*fg;
   #endif
 
+  // kabut dalam air dikurangi supaya tidak gelap
+  if (env.underwater) {
+    fogColor.a *= 0.45;
+  }
+
   float water = 0.0;
   vec4 refl = vec4(0.0,0.0,0.0,0.0);
   #if defined(TRANSPARENT) && !(defined(RENDER_AS_BILLBOARDS) || defined(SEASONS))
