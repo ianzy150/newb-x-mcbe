@@ -122,6 +122,24 @@ void nlWave(
   #ifdef NL_PLANTS_WAVE
     #ifdef NL_EXTRA_PLANTS_WAVE
       extraPlantsFlag(shouldWave, isTreeLeaves, uv0, isTop);
+
+      // Cherry dan Azalea dikenali dari warna tekstur, tidak bergantung nomor atlas
+      if (!isColored && (bPos.x+bPos.y+bPos.z) < 0.001) {
+        vec2 slot = vec2(64.0, 32.0);
+        vec2 mid = (floor(uv0*slot) + 0.5)/slot;
+        vec2 d = vec2(0.11, 0.11)/slot;
+        vec4 c0 = texture2DLod(terrainTex, mid + d, 0.0);
+        vec4 c1 = texture2DLod(terrainTex, mid - d, 0.0);
+        vec4 c2 = texture2DLod(terrainTex, mid + vec2(d.x, -d.y), 0.0);
+        vec4 c3 = texture2DLod(terrainTex, mid + vec2(-d.x, d.y), 0.0);
+        vec3 c = (c0.rgb*c0.a + c1.rgb*c1.a + c2.rgb*c2.a + c3.rgb*c3.a) / max(c0.a+c1.a+c2.a+c3.a, 0.001);
+        bool cherry = c.r > 0.6 && c.r > c.g*1.18 && c.b > c.g*1.04;
+        bool azalea = c.g > 0.25 && c.g > c.r*1.1 && c.g > c.b*1.5;
+        if (cherry || azalea) {
+          shouldWave = true;
+          isTreeLeaves = true;
+        }
+      }
     #endif
 
     if (shouldWave) {
