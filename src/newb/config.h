@@ -39,7 +39,7 @@
 /* Lighting */
 #define NL_SUNLIGHT_INTENSITY   3.3  // 1.0 weak ~ 5.0 bright
 #define NL_TORCHLIGHT_INTENSITY 1.0  // 0.5 weak ~ 3.0 bright
-#define NL_SHADOW_INTENSITY     0.7  // 0.0 no shadow ~ 1.0 strong shadow
+#define NL_SHADOW_INTENSITY     0.95  // 0.0 no shadow ~ 1.0 strong shadow
 #define NL_MIN_LIGHTING_BOOST   1.5  // 1.0 minimal lighting boost for dark areas ~ 3.0 brighter dark areas
 //#define NL_BLINKING_TORCH  // [toggle] flickering light
 //#define NL_CLOUD_SHADOW      // [toggle] cloud shadow (simple clouds only)
@@ -102,7 +102,7 @@
 #define NL_PLANTS_WAVE 0.05    // [toggle] 0.02 gentle ~ 0.4 violent
 #define NL_LANTERN_WAVE 0.16   // [toggle] 0.05 subtle ~ 0.4 large swing
 #define NL_WAVE_SPEED 2.8      // 0.5 slow wave ~ 5.0 very fast wave
-#define NL_EXTRA_PLANTS_WAVE // [toggle] !dont use! wave using texture coords (1.21.0 vanilla 2048x1024)
+//#define NL_EXTRA_PLANTS_WAVE // [toggle] !dont use! wave using texture coords (1.21.0 vanilla 2048x1024)
 #define NL_WAVE_RANGE 13.0     // 6.0 upto 6 blocks ~ 32.0 upto 32 blocks away (slower)
 
 /* Water */
@@ -229,9 +229,48 @@
   Build tool will enable corresponding flags when compiling.
 */
 
-#ifdef SOFT_CLOUDS
+// awan bawaan: 2D ringan berkesan 3D
+#define NL_CLOUD_FAKE3D
+
+// preset satu slider (tanpa flag = awan 3D ringan + air tenang)
+#ifdef SUPER_LITE
+  #define CLOUD_SOFT
+  #define WATER_TEXTURE
+  #undef NL_PLANTS_WAVE
+  #undef NL_LANTERN_WAVE
+  #undef NL_LAVA_NOISE
+#endif
+
+#ifdef AIR_SAJA
+  #define BOX_CLOUDS
+#endif
+
+#ifdef AWAN_SAJA
+  #define WATER_TEXTURE
+#endif
+
+#ifdef CLOUD_REAL
+  #undef NL_CLOUD_FAKE3D
+#endif
+
+#ifdef CLOUD_SOFT
   #undef NL_CLOUD_TYPE
   #define NL_CLOUD_TYPE 1
+#endif
+
+#ifdef WATER_WAVY
+  #undef NL_WATER_BUMP
+  #define NL_WATER_BUMP 0.09
+  #undef NL_WATER_WAVE_SPEED
+  #define NL_WATER_WAVE_SPEED 0.8
+#endif
+
+#ifdef WATER_TEXTURE
+  #undef NL_WATER_WAVE
+  #undef NL_WATER_BUMP
+  #define NL_WATER_BUMP 0.001
+  #undef NL_WATER_TEX_OPACITY
+  #define NL_WATER_TEX_OPACITY 1.0
 #endif
 
 #ifdef LITE

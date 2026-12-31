@@ -27,15 +27,43 @@ credits = '''
 
 # right-most subpack is enabled by default
 [[subpack]]
-define = "SOFT_CLOUDS"
+define = "SUPER_LITE"
+materials = ["RenderChunk", "Clouds"]
+description = '''
+Super Ringan
+'''
+
+[[subpack]]
+define = "AIR_SAJA"
 materials = ["Clouds", "RenderChunk"]
 description = '''
-Hemat (awan lembut)
+Efek air saja
+'''
+
+[[subpack]]
+define = "AWAN_SAJA"
+materials = ["RenderChunk"]
+description = '''
+Efek awan saja
+'''
+
+[[subpack]]
+define = "CLOUD_REAL"
+materials = ["Clouds"]
+description = '''
+Awan realistis + air (berat)
+'''
+
+[[subpack]]
+define = "WATER_WAVY"
+materials = ["RenderChunk"]
+description = '''
+Awan 3D + air bergelombang
 '''
 
 [[subpack]]
 define = "DEFAULT"
 materials = []
 description = '''
-Awan realistis
+Awan 3D + air tenang
 '''
