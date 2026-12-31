@@ -134,7 +134,7 @@
 #define NL_CLOUD1_SCALE vec2(0.016, 0.022) // 0.003 large ~ 0.2 tiny
 #define NL_CLOUD1_DEPTH 1.3                // 0.0 no bump ~ 10.0 large bumps
 #define NL_CLOUD1_SPEED 0.04               // 0.0 static ~ 0.4 fast moving
-#define NL_CLOUD1_DENSITY 0.66             // 0.1 less clouds ~ 0.8 more clouds
+#define NL_CLOUD1_DENSITY 0.70             // 0.1 less clouds ~ 0.8 more clouds
 #define NL_CLOUD1_OPACITY 0.9              // 0.0 invisible ~ 1.0 opaque
 
 /* Rounded cloud settings */
@@ -233,6 +233,27 @@
 #define NL_CLOUD_FAKE3D
 
 // preset satu slider (tanpa flag = awan 3D ringan + air tenang)
+// suasana horor: dasarnya sama ringan dengan Normal
+#ifdef HORROR
+  #define SUPER_LITE
+  #define NL_EXPOSURE 0.75
+  #define NL_SATURATION 0.5
+  #undef NL_SUNLIGHT_INTENSITY
+  #define NL_SUNLIGHT_INTENSITY 1.3
+  #undef NL_MIN_LIGHTING_BOOST
+  #define NL_MIN_LIGHTING_BOOST 1.0
+  #undef NL_NOON_SUNLIGHT_COL
+  #define NL_NOON_SUNLIGHT_COL vec3(0.45,0.25,0.2)
+  #undef NL_DAY_ZENITH_COL
+  #define NL_DAY_ZENITH_COL vec3(0.08,0.07,0.09)
+  #undef NL_DAY_HORIZON_COL
+  #define NL_DAY_HORIZON_COL vec3(0.42,0.2,0.16)
+  #undef NL_DAY_EDGE_COL
+  #define NL_DAY_EDGE_COL vec3(0.36,0.2,0.18)
+  #undef NL_MIST_DENSITY
+  #define NL_MIST_DENSITY 0.5
+#endif
+
 #ifdef SUPER_LITE
   #define CLOUD_SOFT
   #undef NL_LANTERN_WAVE

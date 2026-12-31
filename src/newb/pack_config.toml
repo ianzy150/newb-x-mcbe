@@ -27,43 +27,15 @@ credits = '''
 
 # right-most subpack is enabled by default
 [[subpack]]
+define = "HORROR"
+materials = ["RenderChunk", "Clouds", "Sky", "SunMoon", "Actor", "ItemInHandColor", "ItemInHandTextured", "Weather"]
+description = '''
+Horor
+'''
+
+[[subpack]]
 define = "SUPER_LITE"
 materials = ["RenderChunk", "Clouds"]
 description = '''
-Super Ringan
-'''
-
-[[subpack]]
-define = "AIR_SAJA"
-materials = ["Clouds", "RenderChunk"]
-description = '''
-Efek air saja
-'''
-
-[[subpack]]
-define = "AWAN_SAJA"
-materials = ["RenderChunk"]
-description = '''
-Efek awan saja
-'''
-
-[[subpack]]
-define = "CLOUD_REAL"
-materials = ["Clouds"]
-description = '''
-Awan realistis + air (berat)
-'''
-
-[[subpack]]
-define = "WATER_WAVY"
-materials = ["RenderChunk"]
-description = '''
-Awan 3D + air bergelombang
-'''
-
-[[subpack]]
-define = "DEFAULT"
-materials = []
-description = '''
-Awan 3D + air tenang
+Normal
 '''
