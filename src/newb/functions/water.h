@@ -20,7 +20,12 @@ vec4 nlWater(
   float fractCposY, float camDist, highp float t
 ) {
 
-  vec2 bump = vec2_splat(movingNoise2D(gPos.xz + gPos.yy, NL_WATER_WAVE_SPEED*t, 0.6));
+  // gelombang ringan: dua pasang sinus yang saling berbelok (tanpa voronoi)
+  vec2 wp = gPos.xz + gPos.yy;
+  float tw = NL_WATER_WAVE_SPEED*t;
+  float w1 = sin(wp.x*0.9 + tw) + sin(wp.y*1.3 - 0.8*tw + 0.5*sin(wp.x*0.4));
+  float w2 = sin(wp.y*1.1 - 1.1*tw) + sin(wp.x*1.7 + 0.6*tw + 0.6*sin(wp.y*0.5));
+  vec2 bump = vec2(w1, w2)*0.25 + 0.5;
 
   vec3 nrm;
   if (fractCposY > 0.0) { // top plane
@@ -39,7 +44,14 @@ vec4 nlWater(
   float cosR = dot(nrm, viewDir);
   viewDir = viewDir - 2.0*cosR*nrm ; // reflect(viewDir, nrm)
 
-  vec3 waterRefl = nlRenderSky(skycol, env, viewDir, t, false);
+  // langit pantul: gradasi warna langit yang sudah ada (murah, tanpa hitung ulang langit)
+  float up = clamp(-viewDir.y, 0.0, 1.0);
+  vec3 waterRefl = mix(skycol.horizon, skycol.zenith, sqrt(up));
+
+  // kilau matahari: hanya satu dot dan satu pow per piksel
+  float sunSpot = pow(max(dot(viewDir, env.sunDir), 0.0), 200.0);
+  float sunVis = smoothstep(-0.05, 0.25, env.dayFactor) * (1.0 - env.rainFactor);
+  waterRefl += vec3(1.0, 0.92, 0.75) * sunSpot * 6.0 * sunVis;
 
   #if defined(NL_CLOUD_AURORA_REFLECTION)
     if (viewDir.y < 0.0) {
