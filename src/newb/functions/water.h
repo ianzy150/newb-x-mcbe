@@ -44,9 +44,8 @@ vec4 nlWater(
   float cosR = dot(nrm, viewDir);
   viewDir = viewDir - 2.0*cosR*nrm ; // reflect(viewDir, nrm)
 
-  // langit pantul: gradasi warna langit yang sudah ada (murah, tanpa hitung ulang langit)
-  float up = clamp(-viewDir.y, 0.0, 1.0);
-  vec3 waterRefl = mix(skycol.horizon, skycol.zenith, sqrt(up));
+  // tanpa refleksi langit: hanya kilau matahari di bawah
+  vec3 waterRefl = vec3_splat(0.0);
 
   // kilau matahari: hanya satu dot dan satu pow per piksel
   float sunSpot = pow(max(dot(viewDir, env.sunDir), 0.0), 200.0);
@@ -59,10 +58,6 @@ vec4 nlWater(
       waterRefl = mix(waterRefl, cloudRefl.rgb, cloudRefl.a);
     }
   #endif
-
-  // torch light reflection
-  float tc = 0.5+0.5*sin(16.0*viewDir.x)*sin(16.0*viewDir.z);
-  waterRefl += torchColor*NL_TORCHLIGHT_INTENSITY*lit.x*tc*tc;
 
   // mask sky reflection under shade
   if (!env.end) {
