@@ -44,7 +44,7 @@ vec4 nlWater(
   float cosR = dot(nrm, viewDir);
   viewDir = viewDir - 2.0*cosR*nrm ; // reflect(viewDir, nrm)
 
-  // tanpa refleksi langit: hanya kilau matahari di bawah
+  // tanpa refleksi langit (tampilan seperti tekstur vanilla)
   vec3 waterRefl = vec3_splat(0.0);
 
   // kilau matahari: hanya satu dot dan satu pow per piksel
@@ -74,6 +74,8 @@ vec4 nlWater(
   float opacity = 1.0-cosR;
 
   color.rgb *= 0.22*NL_WATER_TINT*(1.0-0.8*fresnel);
+  // riak: puncak gelombang sedikit lebih terang, lembah sedikit lebih gelap (tanpa kilau matahari)
+  color.rgb *= 1.0 + 0.35*(bump.x - 0.5);
   color.a = mix(COLOR.a*NL_WATER_TRANSPARENCY, 1.0, opacity*opacity);
 
   #ifdef NL_WATER_WAVE
